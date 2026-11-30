@@ -1,0 +1,38 @@
+name: RemoteApproval
+platforms:
+  - name: ios
+    options:
+      deployment_target: "16.0"
+      allows_arbitrary_loads: true
+
+settings:
+  - default:
+      - inherit_from: [mac_catalyst]
+      - DEVELOPMENT_TEAM: "YOUR_TEAM_ID"
+
+dependencies: {}
+
+targets:
+  - name: RemoteApp
+    type: application
+    platform: ios
+    sources: ["Sources"]
+    resources: []
+    info:
+      CFBundleName: "RemoteApp"
+      CFBundleDisplayName: "RemoteApp"
+      CFBundleIdentifier: "com.example.RemoteApp"
+      CFBundleVersion: "1.0"
+      CFBundleShortVersionString: "1.0"
+      UIMainStoryboardFile: ""
+      UISupportedInterfaceOrientations: ["UIInterfaceOrientationPortrait"]
+      UISupportedInterfaceOrientations~ipad: ["UIInterfaceOrientationPortrait"]
+    entitlements:
+      - keychain-access-groups: ["$(TeamIdentifier).$(CFBundleIdentifier)"]
+    settings:
+      base:
+        INSTALL_PATH: "/Applications"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        PRODUCT_NAME: "$(TARGET_NAME)"
+    deployment_target: "16.0"
